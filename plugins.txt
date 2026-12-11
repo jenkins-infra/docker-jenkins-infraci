@@ -1,5 +1,5 @@
-analysis-model-api:14.21.0-1046.vb_feb_1256ee9f
-ansicolor:542.v03d235fee02d
+analysis-model-api:14.22.0-1066.vb_4c7092d0579
+ansicolor:550.vea_b_2a_a_7859b_4
 antisamy-markup-formatter:173.v680e3a_b_69ff3
 apache-httpcomponents-client-4-api:4.5.14-269.vfa_2321039a_83
 authentication-tokens:1.144.v5ff4a_5ec5c33
@@ -22,7 +22,7 @@ cloud-stats:423.v63f017a_f582c
 cloudbees-bitbucket-branch-source:938.0.0
 cloudbees-folder:6.1107.v31f8955765c8
 cloudbees-jenkins-advisor:412.v9d1e9d6a_f428
-coverage:4.3658.v99c44c55d30c
+coverage:4.3660.v0cdb_924a_e6ea_
 command-launcher:144.vb_6cb_566c6c04
 commons-lang3-api:3.21.0-122.v6a_ea_4fd34049
 commons-text-api:1.15.0-218.va_61573470393
@@ -43,9 +43,9 @@ echarts-api:6.1.0-1321.v86c4c5114494
 extended-read-permission:92.v1b_f0c20b_75db_
 favorite:2.281.vb_6ff730d4fb_3
 font-awesome-api:7.3.1-1013.v0835a_879ec6d
-forensics-api:4.1977.v0f55b_7ee93a_4
+forensics-api:4.2001.v9e641a_14d1e0
 git:5.11.1
-git-client:6.7.2
+git-client:6.7.3
 git-forensics:4.2557.v2c7f200dfc72
 github:1.48.0
 github-api:1.330-492.v3941a_032db_2a_
@@ -72,14 +72,14 @@ jira:3.23-e6d2843d355d
 jjwt-api:0.13.0-141.vd58b_a_9592b_6c
 jnr-posix-api:3.2.9-234.vb_cc6781d9b_04
 job-dsl:3759.v91c1108cc4dd
-jsch:0.2.16-95.v3eecb_55fa_b_78
+jsch:2.28.3-111.v10294d67b_f72
 junit:1469.v02de3db_35324
 kubernetes:4560.vc25b_83890c34
 kubernetes-client-api:7.3.1-256.v788a_0b_787114
 kubernetes-credentials:207.v492f58828b_ed
 kubernetes-credentials-provider:1.324.v5271cd145cb_1
 ldap:825.v2fca_37dd5b_cb_
-lockable-resources:1615.vda_dd7556473b_
+lockable-resources:1622.v2a_8223e4f70e
 mailer:534.v1b_36f5864073
 matrix-auth:3.3
 matrix-project:954.v656d2cf610c4
