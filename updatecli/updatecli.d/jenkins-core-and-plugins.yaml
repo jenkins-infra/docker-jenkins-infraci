@@ -14,6 +14,15 @@ scms:
       branch: "{{ .github.branch }}"
 
 sources:
+  getCurrentDockerTag:
+    name: Get current Jenkins base image tag suffix
+    kind: file
+    spec:
+      file: ./Dockerfile
+    transformers:
+      - findsubmatch:
+          pattern: FROM jenkins/jenkins:(.*)
+          captureindex: 1
   getCurrentDockerTagSuffix:
     name: Get current Jenkins base image tag suffix
     kind: file
@@ -49,6 +58,11 @@ sources:
     kind: shell
     spec:
       command: bash ./updatecli/scripts/generate-pr-body.sh '{{ source "getLatestPluginsToTempFile" }}' ./plugins.txt
+  getCurrentPlugins:
+    name: Get current Jenkins plugins
+    kind: file
+    spec:
+      file: ./plugins.txt
   getLatestPlugins:
     name: Get list of latest plugins
     kind: file
@@ -89,13 +103,30 @@ actions:
   default:
     kind: github/pullrequest
     scmid: default
-    title: Bump Jenkins core and/or plugin versions
+    title: >-
+      {{- if ne (source "getCurrentDockerTag") (source "getLatestDockerRelease") }}
+        {{- if ne (source "getCurrentPlugins") (source "getLatestPlugins") }}
+          Bump Jenkins Core and plugin versions
+        {{- else }}
+          Bump Jenkins Core
+        {{- end }}
+      {{- else }}
+        Bump plugin version
+      {{- end }}
     spec:
-      description: |
-        <h3>Link(s):</h3>
-        <br/>
-        {{ source `getprbody` }}
-        <br/>
+      description: >-
+        {{- if ne (source "getCurrentDockerTag") (source "getLatestDockerRelease") }}
+          <h2>Jenkins Core tag bump:</h3>
+          <br/>
+          From <b>{{ source `getCurrentDockerTag` }}</b> to <b>{{ source `getLatestDockerRelease` }}</b>
+          <br/>
+        {{- end }}
+        {{- if ne (source "getCurrentPlugins") (source "getLatestPlugins") }}
+          <h3>Plugin release note(s):</h3>
+          <br/>
+          {{ source `getprbody` }}
+          <br/>
+        {{- end }}
       labels:
         - dependencies
         - jenkins-core
