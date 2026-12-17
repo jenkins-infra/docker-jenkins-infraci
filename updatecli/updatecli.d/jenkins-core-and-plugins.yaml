@@ -116,13 +116,14 @@ actions:
     spec:
       description: >-
         {{- if ne (source "getCurrentDockerTag") (source "getLatestDockerRelease") }}
-          <h2>Jenkins Core tag bump:</h3>
+          <h2>Jenkins Core tag bump:</h2>
           <br/>
           From <b>{{ source `getCurrentDockerTag` }}</b> to <b>{{ source `getLatestDockerRelease` }}</b>
           <br/>
+          Changelog: https://jenkins.io/changelog/{{ index (splitList "-" (source `getLatestDockerRelease`)) 0 }}
         {{- end }}
         {{- if ne (source "getCurrentPlugins") (source "getLatestPlugins") }}
-          <h3>Plugin release note(s):</h3>
+          <h2>Plugin release note(s):</h2>
           <br/>
           {{ source `getprbody` }}
           <br/>
