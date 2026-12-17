@@ -53,11 +53,35 @@ sources:
         docker container run --rm --volume=$(pwd):/data:ro --entrypoint=bash jenkins/jenkins:{{ source "getLatestDockerRelease" }} \
           -c 'jenkins-plugin-cli --plugin-file /data/plugins.txt --available-updates --output txt' > "${temp_file}"
         echo "${temp_file}"
-  getprbody:
+  getPRBody:
     name: Generate PR Body to ease maintainers life (used by action github/pullrequest)
     kind: shell
     spec:
       command: bash ./updatecli/scripts/generate-pr-body.sh '{{ source "getLatestPluginsToTempFile" }}' ./plugins.txt
+  getPRTitle:
+    name: Generate the pull request title
+    kind: shell
+    spec:
+      command: |
+        current_core='{{ source "getCurrentDockerTag" }}'
+        latest_core='{{ source "getLatestDockerRelease" }}'
+        latest_plugins_file='{{ source "getLatestPluginsToTempFile" }}'
+
+        core_changed=false
+        plugins_changed=false
+
+        [ "${current_core}" != "${latest_core}" ] && core_changed=true
+        ! cmp -s ./plugins.txt "${latest_plugins_file}" && plugins_changed=true
+
+        if [ "${core_changed}" = true ]; then
+          if [ "${plugins_changed}" = true ]; then
+            echo "Bump Jenkins Core and plugin versions"
+          else
+            echo "Bump Jenkins Core"
+          fi
+        else
+          echo "Bump plugin version"
+        fi
   getCurrentPlugins:
     name: Get current Jenkins plugins
     kind: file
@@ -103,29 +127,19 @@ actions:
   default:
     kind: github/pullrequest
     scmid: default
-    title: >-
-      {{- if ne (source "getCurrentDockerTag") (source "getLatestDockerRelease") }}
-        {{- if ne (source "getCurrentPlugins") (source "getLatestPlugins") }}
-          Bump Jenkins Core and plugin versions
-        {{- else }}
-          Bump Jenkins Core
-        {{- end }}
-      {{- else }}
-        Bump plugin version
-      {{- end }}
+    title: '{{ source "getPRTitle" }}'
     spec:
       description: >-
         {{- if ne (source "getCurrentDockerTag") (source "getLatestDockerRelease") }}
           <h2>Jenkins Core tag bump:</h2>
           <br/>
-          From <b>{{ source `getCurrentDockerTag` }}</b> to <b>{{ source `getLatestDockerRelease` }}</b>
+          From {{ source `getCurrentDockerTag` }} to <b>{{ source `getLatestDockerRelease` }}</b> (<a href="https://jenkins.io/changelog/{{ index (splitList "-" (source `getLatestDockerRelease`)) 0 }}">changelog</a>)
           <br/>
-          Changelog: https://jenkins.io/changelog/{{ index (splitList "-" (source `getLatestDockerRelease`)) 0 }}
         {{- end }}
         {{- if ne (source "getCurrentPlugins") (source "getLatestPlugins") }}
           <h2>Plugin release note(s):</h2>
           <br/>
-          {{ source `getprbody` }}
+          {{ source `getPRBody` }}
           <br/>
         {{- end }}
       labels:
