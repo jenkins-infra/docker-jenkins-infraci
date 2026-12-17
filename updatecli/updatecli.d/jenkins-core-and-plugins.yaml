@@ -80,7 +80,7 @@ sources:
             echo "Bump Jenkins Core"
           fi
         else
-          echo "Bump plugin version"
+          echo "Bump plugin versions"
         fi
   getCurrentPlugins:
     name: Get current Jenkins plugins
