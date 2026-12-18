@@ -40,7 +40,7 @@ docker-commons:477.v289085a_b_6896
 durable-task:693.v48cb_3a_dd448a_
 echarts-api:6.1.0-1392.v4a_7d145e6d11
 extended-read-permission:92.v1b_f0c20b_75db_
-favorite:2.289.v17a_e6f5e2b_b_5
+favorite:2.295.v017616f2a_22f
 font-awesome-api:7.3.1-1013.v0835a_879ec6d
 forensics-api:4.2006.v7c04e878a_d1f
 git:5.11.1
@@ -72,7 +72,7 @@ jjwt-api:0.13.0-141.vd58b_a_9592b_6c
 jnr-posix-api:3.2.9-234.vb_cc6781d9b_04
 job-dsl:3759.v91c1108cc4dd
 jsch:2.28.3-111.v10294d67b_f72
-junit:1472.va_70079a_45f07
+junit:1473.v10fcb_ddb_b_f89
 kubernetes:4568.v451eb_61b_83ea_
 kubernetes-client-api:7.3.1-256.v788a_0b_787114
 kubernetes-credentials:207.v492f58828b_ed
@@ -88,7 +88,7 @@ okhttp-api:5.5.0-242.v1482d48d3ea_3
 pipeline-build-step:609.v509153b_3e9ed
 pipeline-github:2.8-191.cb_1a_07f10b_a_f
 pipeline-graph-analysis:254.v0f63a_a_447dca_
-pipeline-graph-view:1171.vc06a_806f0c2a_
+pipeline-graph-view:1172.vcc121ca_83944
 pipeline-groovy-lib:822.vc95f70dea_db_7
 pipeline-input-step:569.v0f8e151653c2
 pipeline-milestone-step:152.v6e22b_8cfc66c
