@@ -9,7 +9,7 @@ aws-java-sdk-minimal:1.12.780-480.v4a_0819121a_9e
 azure-container-agents:372.v073266fff4a_7
 azure-credentials:444.v97d1a_0335484
 azure-sdk:299.v3996878fe83a_
-azure-vm-agents:1128.v95106d30ccd2
+azure-vm-agents:1130.va_b_0a_26b_88e90
 basic-branch-build-strategies:317.v85b_331d6cc42
 bootstrap5-api:5.3.9-1156.va_4c7fef67c56
 bouncycastle-api:2.30.1.87-312.v7904f076cdfd
@@ -21,7 +21,7 @@ cloud-stats:423.v63f017a_f582c
 cloudbees-bitbucket-branch-source:938.0.0
 cloudbees-folder:6.1107.v31f8955765c8
 cloudbees-jenkins-advisor:423.vc508eb_056f34
-coverage:4.3681.vb_8a_55d0376a_d
+coverage:4.3683.v26a_8fe420794
 command-launcher:144.vb_6cb_566c6c04
 commons-lang3-api:3.21.0-122.v6a_ea_4fd34049
 commons-text-api:1.15.0-218.va_61573470393
@@ -80,7 +80,7 @@ kubernetes-credentials-provider:1.324.v5271cd145cb_1
 ldap:825.v2fca_37dd5b_cb_
 lockable-resources:1636.vdf4b_f07cf3a_0
 mailer:534.v1b_36f5864073
-matrix-auth:3.3
+matrix-auth:3.3.1
 matrix-project:954.v656d2cf610c4
 metrics:4.2.37-494.v06f9a_939d33a_
 node-iterator-api:72.vc90e81737df1
@@ -88,7 +88,7 @@ okhttp-api:5.5.0-242.v1482d48d3ea_3
 pipeline-build-step:609.v509153b_3e9ed
 pipeline-github:2.8-191.cb_1a_07f10b_a_f
 pipeline-graph-analysis:254.v0f63a_a_447dca_
-pipeline-graph-view:1172.vcc121ca_83944
+pipeline-graph-view:1173.v22ce0ee9938e
 pipeline-groovy-lib:822.vc95f70dea_db_7
 pipeline-input-step:569.v0f8e151653c2
 pipeline-milestone-step:152.v6e22b_8cfc66c
