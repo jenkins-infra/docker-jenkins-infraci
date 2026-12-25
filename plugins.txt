@@ -70,7 +70,7 @@ jersey2-api:2.48-180.ve47b_264f849b_
 jira:3.23-e6d2843d355d
 jjwt-api:0.13.0-141.vd58b_a_9592b_6c
 jnr-posix-api:3.2.9-234.vb_cc6781d9b_04
-job-dsl:3765.v807e5d7e0b_96
+job-dsl:3769.v773522c3e505
 jsch:2.28.9-115.v900409b_63eb_8
 junit:1479.v02a_6b_e637255
 kubernetes:4568.v451eb_61b_83ea_
